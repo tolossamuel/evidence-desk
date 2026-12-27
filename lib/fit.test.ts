@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { EVIDENCE, PROJECTS, SKILLS } from './evidence.ts';
-import { checkFit, findWork, skillsIn } from './fit.ts';
+import { brief, checkFit, findWork, skillsIn } from './fit.ts';
 
 const verdict = (requirement: string) => checkFit([requirement])[0].verdict;
 
@@ -74,4 +74,13 @@ test('a search finds work by skill, lists all with no query, and is empty for an
   assert.equal(findWork('LLM')[0].id, 'hr-assistant');
   assert.ok(findWork('flutter').some(({ id }) => id === 'shop'));
   assert.deepEqual(findWork('kubernetes'), []);
+});
+
+test('the brief result keeps every verdict, with the claim that names the skill', () => {
+  const rows = checkFit(['Python', 'FastAPI', 'machine learning', 'Kubernetes']);
+  const short = brief(rows);
+  assert.deepEqual(short.map(({ verdict: found }) => found), rows.map(({ verdict: found }) => found));
+  assert.deepEqual(short.map(({ evidence }) => evidence.length), [1, 1, 1, 0]);
+  assert.match(short[1].evidence[0].claim, /FastAPI/);
+  assert.match(short[2].evidence[0].url, /Tourist_recommend_system/);
 });

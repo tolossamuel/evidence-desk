@@ -20,7 +20,7 @@ export interface FitRow {
   evidence: EvidenceCard[];
 }
 
-const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+export const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // Letters, digits, + and # belong to a word, so "ml" stays out of "html" and "rest" out of "forest".
 const hasWord = (text: string, word: string) =>
@@ -29,7 +29,7 @@ const hasWord = (text: string, word: string) =>
 // These are everyday words or units in lower case, so they count in capitals only.
 const CAPITALS_ONLY: Record<string, RegExp> = { rest: /\bREST(ful)?\b/, rag: /\bRAG\b/, ml: /\bML\b/ };
 
-const namesSkill = (text: string, word: string) => CAPITALS_ONLY[word]?.test(text) ?? hasWord(text, word);
+export const namesSkill = (text: string, word: string) => CAPITALS_ONLY[word]?.test(text) ?? hasWord(text, word);
 
 export function skillsIn(text: string): Skill[] {
   return (Object.keys(SKILLS) as Skill[]).filter((skill) =>
@@ -85,6 +85,16 @@ export function checkFit(requirements: string[]): FitRow[] {
       .slice(0, CARDS_PER_ROW)
       .map(({ entry }) => card(entry));
     return { requirement, verdict: verdictOf(requirement, skills), skills, evidence };
+  });
+}
+
+// One link for each row, so a long result reads at a glance: the claim that names what the row asks for, such as
+// FastAPI, or else the first.
+export function brief(rows: FitRow[]): FitRow[] {
+  return rows.map((row) => {
+    const names = row.requirement.split(', ');
+    const pick = row.evidence.find(({ claim }) => names.some((name) => hasWord(claim, name))) ?? row.evidence[0];
+    return { ...row, evidence: pick ? [pick] : [] };
   });
 }
 

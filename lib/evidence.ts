@@ -43,6 +43,7 @@ export const SKILLS = {
     'recommender', 'recommendation', 'recommendation systems',
   ],
   'api development': ['api', 'apis', 'rest', 'fastapi', 'backend', 'back end', 'back-end'],
+  sql: ['sql', 'mysql', 'relational databases'],
   docker: ['docker', 'containers', 'containerization', 'containerized'],
   'data analysis': ['data analysis', 'pandas', 'data visualization', 'eda', 'analytics'],
   typescript: ['typescript'],
@@ -157,6 +158,13 @@ export const EVIDENCE: Evidence[] = [
     url: `${INTERN_AT}/FAQ/fastAPI/FastAPI.py`,
   },
   {
+    id: 'hr-sql',
+    project: 'hr-assistant',
+    claim: 'Helper functions read and update a MySQL table with parameterised queries.',
+    skills: ['sql', 'python'],
+    url: `${INTERN_AT}/FAQ/fastAPI/main.py`,
+  },
+  {
     id: 'hr-docker',
     project: 'hr-assistant',
     claim: 'The service is packaged with a Dockerfile.',
@@ -168,7 +176,7 @@ export const EVIDENCE: Evidence[] = [
     project: 'hr-assistant',
     claim: 'A separate exercise in the same internship repository recommends cities with a Cypher query over Neo4j, '
       + 'from the visits of similar users.',
-    skills: ['knowledge graphs', 'machine learning', 'api development', 'python'],
+    skills: ['knowledge graphs', 'api development', 'python'],
     url: `${INTERN_AT}/neo4j/main.py`,
   },
   {
@@ -197,7 +205,7 @@ export const EVIDENCE: Evidence[] = [
   {
     id: 'desk-ui',
     project: 'evidence-desk',
-    claim: 'The page is a Next.js App Router app with AI Connect\'s React chat.',
+    claim: 'The page is a Next.js App Router app that checks a job post in the browser and adds AI Connect\'s React chat.',
     skills: ['react', 'typescript'],
     url: `${DESK}/blob/main/app/Desk.tsx`,
   },

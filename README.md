@@ -4,16 +4,18 @@ A portfolio that answers a recruiter from code. Paste a job post, and it shows w
 
 The chat runs on [AI Connect](https://github.com/tensorpass/aiconnect), so each answer uses the visitor's own AI account and the site holds no provider key.
 
+The check runs in the browser at once, with no account. The page opens on a sample post that asks for things the record lacks, so the gaps show too. The visitor's own AI can then read the whole post and answer questions.
+
 ## How it stays honest
 
 A chatbot on a portfolio tends to oversell. Here the model never decides a verdict:
 
 1. `lib/evidence.ts` holds every claim, each tied to a public file or commit.
-2. The visitor's model splits the job post into requirements and calls `check_fit` on the site's MCP server.
-3. `lib/fit.ts` matches them with plain code. "Kubernetes" returns no evidence. "5+ years of Python" and "React Native" return partly shown, because the record backs only part of what they ask.
+2. `lib/post.ts` finds the skills a post names. In the chat, the visitor's model splits the post into requirements and calls `check_fit` on the site's MCP server.
+3. `lib/fit.ts` matches both with plain code. "Kubernetes" returns no evidence. "5+ years of Python" and "React Native" return partly shown, because the record backs only part of what they ask.
 4. The page draws the table from the tool's result, so the model cannot reword a verdict or a link.
 
-The model still writes the short summary beside the table, guided by the instructions in `lib/chatPolicy.ts`. The matcher knows a fixed list of skill words, so an unusual synonym can come back as no evidence.
+The model still writes the short summary beside the table, guided by the instructions in `lib/chatPolicy.ts`. The instant check knows a fixed list of names, so it can miss an unusual one, and in the chat an unusual synonym can come back as no evidence. No run against a set of real models has been measured yet.
 
 ## Run it
 
